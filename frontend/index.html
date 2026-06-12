@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализатор имён — Ollama</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Обработчик имён</h1>
+            <p class="subtitle">Локальный анализ с помощью Ollama LLM</p>
+            <div id="status" class="status">
+                <span class="status-dot"></span>
+                <span>Проверка подключения...</span>
+            </div>
+        </header>
+
+        <main>
+            <section class="card">
+                <h2>Анализ одного имени</h2>
+                <div class="form-group">
+                    <label for="nameInput">Введите имя:</label>
+                    <input type="text" id="nameInput" placeholder="Например: Александр, Маша, Дмитрий" maxlength="100" />
+                    <button id="analyzeBtn" type="button">Анализировать</button>
+                </div>
+                <div id="singleResult" class="result-box hidden"></div>
+            </section>
+
+            <section class="card">
+                <h2>Анализ CSV-файла</h2>
+                <p class="hint">Файл должен содержать колонку <code>name</code> или имена в первой колонке.</p>
+                <div class="form-group file-group">
+                    <label for="csvFile">Выберите CSV:</label>
+                    <input type="file" id="csvFile" accept=".csv" />
+                    <button id="analyzeCsvBtn" type="button" disabled>Обработать CSV</button>
+                </div>
+                <div id="csvResult" class="result-box hidden"></div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Все данные обрабатываются локально через Ollama на <code>localhost:11434</code></p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
